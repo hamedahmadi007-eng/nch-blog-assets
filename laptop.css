@@ -236,3 +236,33 @@ body { background:#04120e !important; background-image:none !important; }
 .bg-orbs, .bg-orbs::before, .bg-orbs::after { display:block !important; }
 .bg-orbs::before { opacity:.38 !important; }
 .bg-orbs::after  { opacity:.32 !important; }
+/* ——— نمایش اجباری بوم ذرات و هاله‌ها ——— */
+#particles,
+.bg-orbs {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+#particles { position: fixed !important; }
+.bg-orbs::before { opacity: .55 !important; }
+.bg-orbs::after  { opacity: .50 !important; }
+
+/* ——— خنثی‌سازی هر ظرفی که fixed را کلیپ می‌کند ——— */
+.laptop-scope,
+.laptop-scope .wrapper,
+.win.page-card,
+.win.page-card .page-body {
+  overflow: visible !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transform: none !important;
+  filter: none !important;
+  perspective: none !important;
+}
