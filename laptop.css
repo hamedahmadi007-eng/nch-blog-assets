@@ -217,3 +217,22 @@ blockquote{margin:1.4em 0;padding:18px 24px;border-right:3px solid var(--primary
 .page-card::before { opacity: .25 !important; }
 .page-card::after { opacity: .2 !important; }
 .page-card { box-shadow: 0 8px 30px rgba(0,0,0,.6), 0 0 40px rgba(52,211,153,.08) !important; }
+/* ——— رفع تداخل با قالب صفحات بلاگفا و فعال‌سازی متغیرها ——— */
+:root, .laptop-scope {
+  --bg:#04120e; --surface:rgba(6,30,22,.78); --text:#e8f5ee; --text-secondary:#a3c9b8; --text-muted:#5a8375;
+  --border:rgba(52,211,153,.22); --primary:#34d399; --primary-hover:#6ee7b7; --primary-soft:rgba(52,211,153,.12);
+  --primary-text:#a7f3d0; --primary-glow:rgba(52,211,153,.45); --accent:#fbbf24; --accent-soft:rgba(251,191,36,.12);
+  --radius-sm:8px; --radius:12px; --radius-lg:16px; --radius-xl:24px;
+  --font-sans:Vazirmatn,system-ui,sans-serif; --font-mono:"Courier New",ui-monospace,monospace;
+  --transition:200ms cubic-bezier(.4,0,.2,1); --nav-h:72px;
+}
+body { background:#04120e !important; background-image:none !important; }
+/* خنثی‌سازی قاب بیرونی قالب صفحات بلاگفا روی صفحه لپ‌تاپ */
+.win.page-card { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; overflow:visible !important; background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; border-radius:0 !important; }
+.win.page-card > .win-titlebar { display:none !important; }
+.win.page-card .page-body { padding:0 !important; }
+.win.page-card .page-content { color:inherit !important; }
+/* نمایش همیشگی گوی‌های نور پس‌زمینه */
+.bg-orbs, .bg-orbs::before, .bg-orbs::after { display:block !important; }
+.bg-orbs::before { opacity:.38 !important; }
+.bg-orbs::after  { opacity:.32 !important; }
