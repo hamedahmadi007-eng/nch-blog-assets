@@ -206,6 +206,10 @@ blockquote{margin:1.4em 0;padding:18px 24px;border-right:3px solid var(--primary
   .nav-dropdown-menu{position:static;min-width:100%;margin-top:6px}
 }
 @media (prefers-reduced-motion:reduce){
+  /* نمایش اجباری افکت‌های نورانی پس‌زمینه */
+.bg-orbs { display: block !important; }
+.bg-orbs::before { opacity: .4 !important; }
+.bg-orbs::after { opacity: .35 !important; }
   #particles,.bg-orbs{display:none}
   *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
   html{scroll-behavior:auto}
