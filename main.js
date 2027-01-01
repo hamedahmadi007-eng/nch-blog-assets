@@ -404,7 +404,7 @@
     cartRender();
   }
 
-  // 访客计数器 —— 待填 Apps Script URL
+  // Visit counter - fill in Apps Script URL here
   var VISIT_API = '';
 
   function initVisit(){
