@@ -478,3 +478,34 @@
     init();
   }
 })();
+/* Add-to-cart button handler */
+(function(){
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('.btn-add-cart');
+    if(!btn) return;
+    e.preventDefault();
+    var item = {
+      id: btn.dataset.id || '',
+      title: btn.dataset.title || '',
+      priceMin: btn.dataset.priceMin ? Number(btn.dataset.priceMin) : null,
+      priceMax: btn.dataset.priceMax ? Number(btn.dataset.priceMax) : null,
+      qty: 1
+    };
+    if(!item.id){
+      if(window.nchCart && window.nchCart.toast) window.nchCart.toast('شناسه محصول نامعتبر است');
+      return;
+    }
+    if(window.nchCart && window.nchCart.add){
+      window.nchCart.add(item);
+    } else {
+      try{
+        var KEY = 'nch_consult_cart';
+        var arr = JSON.parse(localStorage.getItem(KEY) || '[]');
+        var found = null;
+        for(var i=0;i<arr.length;i++){ if(arr[i].id === item.id){ found = arr[i]; break; } }
+        if(found){ found.qty = (found.qty || 0) + 1; } else { arr.push(item); }
+        localStorage.setItem(KEY, JSON.stringify(arr));
+      }catch(err){}
+    }
+  });
+})();
