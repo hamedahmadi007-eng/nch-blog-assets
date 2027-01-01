@@ -405,7 +405,7 @@
   }
 
   // Visit counter - fill in Apps Script URL here
-  var VISIT_API = '';
+  var VISIT_API = 'https://script.google.com/macros/s/AKfycbz3jNQypq0sOnD4DHA-IFKi-m59F1SlZ2ta-Rm5yHHwGflggpsUug_apWn-P4f1eKGIGQ/exec';
 
   function initVisit(){
     if(!VISIT_API) return;
